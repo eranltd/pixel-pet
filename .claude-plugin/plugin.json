@@ -50,6 +50,12 @@
       ],
       "default": "band"
     },
+    "openPaneAtStart": {
+      "type": "boolean",
+      "title": "Open pane at start",
+      "description": "side-pane: open the pane when a session starts; off opens it only on /ticket, the band's Bit button or the open_session_pane tool",
+      "default": true
+    },
     "codeRepo": {
       "type": "string",
       "title": "Code repo",

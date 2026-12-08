@@ -554,6 +554,7 @@ const config = {
   previewLinkMatch: '',
   globalsFiles: [] as string[],
   hidePlan: false,
+  openPaneAtStart: true,
   layout: 'band' as BitLayout,
   sidePane: {
     codeRepo: '',
@@ -3483,7 +3484,9 @@ async function startSidePane($: EngineInterface) {
   })
   const storedCollapsed = await $.store.get(COLLAPSED_KEY)
   await update($, collapsedSectionsAtom, () => (storedCollapsed !== null && typeof storedCollapsed === 'object' ? (storedCollapsed as Record<string, boolean>) : {}))
-  void openSidePane($)
+  if (config.openPaneAtStart) {
+    void openSidePane($)
+  }
   void refreshSessionMode($)
   void refreshLinkedSessions($)
   void refreshTicket($)
@@ -3516,6 +3519,7 @@ export const register: Register = (on, options) => {
   config.previewLinkMatch = typeof options.previewLinkMatch === 'string' ? options.previewLinkMatch : ''
   config.globalsFiles = stringList(options.globalsFiles)
   config.hidePlan = options.hidePlan === true
+  config.openPaneAtStart = options.openPaneAtStart !== false
   config.layout = options.layout === 'side-pane' ? 'side-pane' : 'band'
   const optionText = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
   config.sidePane = {
